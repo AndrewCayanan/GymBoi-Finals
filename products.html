@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GymBoi Fitness Hub | Products</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* CSS KO SIR*/
+    .product-filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      padding: 1rem;
+      background: #111;
+      color: white;
+    }
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .filter-group label {
+      font-weight: bold;
+    }
+    .filter-group select,
+    .filter-group input {
+      padding: 0.5rem;
+      border-radius: 6px;
+      border: none;
+      font-size: 1rem;
+    }
+    .product-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      padding: 2rem;
+    }
+    .product-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+      padding: 1rem;
+      transition: transform 0.3s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+    }
+    .product-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <img src="images/logo.jpeg" alt="GymBoi Fitness Hub Logo">
+      <h1>GymBoi Fitness Hub</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="features.html">Features</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Product Hero -->
+  <section class="product-hero">
+    <h2>Shop Our Gym Essentials</h2>
+    <p>Fuel your fitness journey with quality gear, apparel, and supplements from GymBoi Fitness Hub.</p>
+  </section>
+
+  <!-- Filters & Search -->
+  <section class="product-filters">
+    <div class="filter-group">
+      <label for="category">Filter by Category:</label>
+      <select id="category">
+        <option value="All">All</option>
+        <option value="Supplements">Supplements</option>
+        <option value="Apparel">Apparel</option>
+        <option value="Equipment">Equipment</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="search">Search Products:</label>
+      <input type="text" id="search" placeholder="Search by name...">
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section class="product-list">
+    <div class="product-card" data-category="Supplements" data-name="whey protein">
+      <img src="images/whey.jpeg" alt="Whey Protein">
+      <h3>GymBoi Whey Protein</h3>
+      <p>High-quality whey protein blend for muscle recovery.</p>
+      <p class="price">₱1,499</p>
+      <a href="#" class="btn">View Details</a>
+    </div>
+
+    <div class="product-card" data-category="Equipment" data-name="training gloves">
+      <img src="images/gloves.jpeg" alt="Gym Gloves">
+      <h3>Training Gloves</h3>
+      <p>Comfortable grip with wrist support for safe lifting.</p>
+      <p class="price">₱699</p>
+      <a href="#" class="btn">View Details</a>
+    </div>
+
+    <div class="product-card" data-category="Equipment" data-name="resistance bands">
+      <img src="images/bands.jpeg" alt="Resistance Bands">
+      <h3>Resistance Bands Set</h3>
+      <p>Durable bands for mobility, stretching, and strength training.</p>
+      <p class="price">₱499</p>
+      <a href="#" class="btn">View Details</a>
+    </div>
+
+    <div class="product-card" data-category="Apparel" data-name="dry fit shirt">
+      <img src="images/drifit.jpeg" alt="Gym Shirt">
+      <h3>GymBoi Dry-Fit Shirt</h3>
+      <p>Lightweight and breathable fabric for performance workouts.</p>
+      <p class="price">₱899</p>
+      <a href="#" class="btn">View Details</a>
+    </div>
+
+    <div class="product-card" data-category="Equipment" data-name="shaker bottle">
+      <img src="images/shaker.jpeg" alt="Shaker Bottle">
+      <h3>GymBoi Shaker Bottle</h3>
+      <p>Leak-proof design for your pre and post-workout shakes.</p>
+      <p class="price">₱299</p>
+      <a href="#" class="btn">View Details</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 GymBoi Fitness Hub. All rights reserved.</p>
+    <p class="credits">Designed by Andrew Cayanan</p>
+  </footer>
+
+  <script>
+    const categorySelect = document.getElementById('category');
+    const searchInput = document.getElementById('search');
+    const products = document.querySelectorAll('.product-card');
+
+    function filterProducts() {
+      const selectedCategory = categorySelect.value.toLowerCase();
+      const searchText = searchInput.value.toLowerCase();
+
+      products.forEach(product => {
+        const category = product.dataset.category.toLowerCase();
+        const name = product.dataset.name.toLowerCase();
+
+        const matchesCategory = selectedCategory === 'all' || category === selectedCategory;
+        const matchesSearch = name.includes(searchText);
+
+        if (matchesCategory && matchesSearch) {
+          product.classList.remove('hidden');
+        } else {
+          product.classList.add('hidden');
+        }
+      });
+    }
+
+    categorySelect.addEventListener('change', filterProducts);
+    searchInput.addEventListener('input', filterProducts);
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GymBoi Fitness Hub | Contact Us</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* CSS KO ULIT SIR */
+    .contact-hero {
+      text-align: center;
+      padding: 60px 20px;
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('images/contact-bg.jpeg') center/cover;
+      color: #fff;
+    }
+
+    .contact-hero h2 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      color: #ff4500;
+    }
+
+    .contact-hero p {
+      font-size: 1.1rem;
+      color: #eee;
+    }
+
+    .contact-form-section {
+      padding: 60px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: #111;
+      color: white;
+    }
+
+    form {
+      background: #1f1f1f;
+      padding: 30px;
+      border-radius: 10px;
+      width: 100%;
+      max-width: 600px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    }
+
+    form label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+      color: #ff4500;
+    }
+
+    form input, form textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      background: #222;
+      color: white;
+    }
+
+    form input:focus, form textarea:focus {
+      outline: 2px solid #ff4500;
+    }
+
+    form textarea {
+      resize: none;
+      height: 120px;
+    }
+
+    form button {
+      margin-top: 20px;
+      background: #ff4500;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 1rem;
+      transition: background 0.3s;
+    }
+
+    form button:hover {
+      background: #e63e00;
+    }
+
+    .contact-info {
+      margin-top: 40px;
+      text-align: center;
+      color: #ccc;
+    }
+
+    .contact-info p {
+      margin: 8px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <img src="images/logo.jpeg" alt="GymBoi Fitness Hub Logo">
+      <h1>GymBoi Fitness Hub</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="features.html">Features</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="contact-hero">
+    <h2>Contact GymBoi Fitness Hub</h2>
+    <p>We’d love to hear from you! Get in touch for inquiries, memberships, or feedback.</p>
+  </section>
+
+  <!-- Contact Form -->
+  <section class="contact-form-section">
+    <form action="#" method="POST">
+      <label for="name">Full Name:</label>
+      <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+
+      <label for="contact">Contact Number:</label>
+      <input type="tel" id="contact" name="contact" placeholder="09XX-XXX-XXXX" required>
+
+      <label for="email">Email Address:</label>
+      <input type="email" id="email" name="email" placeholder="you@example.com" required>
+
+      <label for="message">Message:</label>
+      <textarea id="message" name="message" placeholder="Write your message here..." required></textarea>
+
+      <button type="submit">Send Message</button>
+    </form>
+
+    <div class="contact-info">
+      <p><strong>📍 Address:</strong> Brgy. Pulungbulo, Angeles City, Pampanga</p>
+      <p><strong>📞 Phone:</strong> 0977-013-5777</p>
+      <p><strong>📧 Email:</strong> gymboifitnesshub@gmail.com</p>
+      <p><strong>🕒 Hours:</strong> Mon–Sat | 6AM–10PM</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 GymBoi Fitness Hub. All rights reserved.</p>
+    <p class="credits">Designed by Andrew Cayanan</p>
+  </footer>
+
+</body>
+</html>
